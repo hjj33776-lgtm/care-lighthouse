@@ -127,11 +127,12 @@ def static_checks(html: str, rep: Report):
                "stay.pickteller.com", "care.pickteller.com", "tax.pickteller.com", "forms.pickteller.com",
                "quote.pickteller.com", "payout.pickteller.com", "seller.pickteller.com", "homeshop.pickteller.com",
                "pension.pickteller.com", "chairstack.pickteller.com", "benefit.pickteller.com", "saju.pickteller.com",
-               "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "jeonse.pickteller.com", "www.w3.org"}
+               "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "jeonse.pickteller.com", "customs.pickteller.com", "www.w3.org"}
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
-    rep.check(html.count("pf-tool") >= 18, "정적: 패밀리 바 18칩(17개 도구 + 허브)")
+    rep.check(html.count("pf-tool") >= 19, "정적: 패밀리 바 19칩(18개 도구 + 허브)")
     rep.check('is-here" aria-current="page" href="./" title="간병등대' in html, "정적: 패밀리 바 현재 칩 = 간병등대")
     rep.check("https://stay.pickteller.com/" in html and "https://care.pickteller.com/" in html, "정적: P13 효도영수증·P14 요양갈림길 링크")
+    rep.check("https://customs.pickteller.com/" in html, "정적: 패밀리 바에 직구통관체크 링크")
 
 
 # ── 엔진(JS) 대조 ─────────────────────────────────────────────────────────
@@ -268,7 +269,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         pg.wait_for_timeout(900)
 
         rep.check(not errs, "브라우저: 콘솔·페이지 오류 0", str(errs[:3]))
-        ext = hosts - {"127.0.0.1", "cdn.jsdelivr.net", "lighthouse.pickteller.com", "hjj33776-lgtm.github.io"}
+        ext = hosts - {"127.0.0.1", "cdn.jsdelivr.net", "lighthouse.pickteller.com", "customs.pickteller.com", "hjj33776-lgtm.github.io"}
         rep.check(not ext, "브라우저: 외부 요청은 웹폰트뿐", str(sorted(ext)))
 
         # 엔진
