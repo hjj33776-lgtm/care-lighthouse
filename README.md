@@ -51,14 +51,14 @@
 - `assets/app.css`, `assets/app.js`, `assets/favicon.svg`, `assets/og.png`
 - `tools/og_light.html`, `tools/og_shot.py` (OG 이미지), `check_lighthouse.py` (검수), `shots.py` (스크린샷)
 - `CNAME`(`lighthouse.pickteller.com`), `robots.txt`, `sitemap.xml`, `.nojekyll`, `google0a0da08af174e792.html`
-- 라이브: https://lighthouse.pickteller.com/ (저장소 `hjj33776-lgtm/care-lighthouse`)
+- 라이브: https://lighthouse.pickteller.com/ (저장소 `hjj33776-lgtm/care-lighthouse` · GitHub Pages `main` / root · TLS approved(만료 2027-03-20) · Enforce HTTPS · 구 주소 `hjj33776-lgtm.github.io/care-lighthouse/` → 301)
 
 ## 검증
 
 ```
 python3 work/venture/care_lighthouse/build.py
 python3 work/venture/care_lighthouse/check_lighthouse.py            # 로컬 — PASS 866 / FAIL 0 (2026-12-20)
-python3 work/venture/care_lighthouse/check_lighthouse.py --live     # 라이브
+python3 work/venture/care_lighthouse/check_lighthouse.py --live     # 라이브 — PASS 867 / FAIL 0 (https://lighthouse.pickteller.com/, 2026-12-20 12:29)
 python3 work/venture/care_lighthouse/shots.py 320 360 390 412 768 1280 1440
 ```
 
