@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  *{box-sizing:border-box;margin:0}
+  body{width:1200px;height:630px;font-family:"Pretendard Variable",Pretendard,sans-serif;background:#0B1830;overflow:hidden}
+  .frame{position:relative;width:1200px;height:630px;padding:52px 54px;display:flex;gap:34px;align-items:center;
+    background:
+      radial-gradient(88% 80% at 90% 2%,rgba(245,185,66,.32),transparent 56%),
+      radial-gradient(80% 70% at 4% 104%,rgba(125,227,192,.16),transparent 62%),
+      linear-gradient(158deg,#17305A 0%,#102343 56%,#081327 100%);
+    -webkit-font-smoothing:antialiased}
+  .frame:after{content:"";position:absolute;left:9%;right:9%;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,227,168,.95),transparent)}
+  .left{position:relative;z-index:1;width:640px;flex:none;min-width:0}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand b{color:#fff;font-size:26px;font-weight:780;letter-spacing:-.02em}
+  .brand i{display:block;font-style:normal;color:#9FB3CE;font-size:13px;font-weight:640;letter-spacing:.14em;margin-top:2px}
+  .badge{display:inline-block;margin-bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(245,185,66,.16);
+    border:1px solid rgba(245,185,66,.55);color:#FFE3A8;font-size:15px;font-weight:700}
+  h1{color:#fff;font-size:48px;line-height:1.18;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+  h1 em{font-style:normal;color:#FFE3A8}
+  p.lede{margin-top:18px;color:#C4D3E8;font-size:20px;line-height:1.5;font-weight:520;letter-spacing:-.015em}
+  ul{display:flex;gap:9px;margin-top:24px;padding:0;list-style:none;flex-wrap:wrap}
+  li{color:#E4EDF9;font-size:15.5px;font-weight:640;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+  .right{position:relative;z-index:1;flex:1;min-width:0;background:rgba(8,20,42,.66);border:1px solid rgba(245,185,66,.34);
+    border-radius:26px;padding:24px 22px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+  .rhead{color:#F7C86A;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:14px}
+  .big{color:#FFE3A8;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .sub{color:#9FB3CE;font-size:14px;font-weight:560;margin-top:6px}
+  .row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,227,168,.2);margin-top:10px}
+  .row .nm{flex:1;min-width:0;color:#F2F6FC;font-size:15.5px;font-weight:700;white-space:nowrap}
+  .row .nm small{display:block;color:#8EA2BD;font-size:12px;font-weight:560;margin-top:2px}
+  .row .am{color:#FFE3A8;font-size:16.5px;font-weight:800;white-space:nowrap}
+  .row.g .am{color:#8FE3D0}
+  .steps{display:flex;align-items:flex-end;gap:5px;height:66px;margin-top:16px;padding:0 4px}
+  .steps b{flex:1;background:linear-gradient(180deg,#F5B942,#DD8C1E);border-radius:4px 4px 0 0}
+  .steps b.g{background:linear-gradient(180deg,#8FE3D0,#17957A)}
+  .foot{margin-top:8px;color:#8EA2BD;font-size:12px;font-weight:560;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+        <defs>
+          <linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C4C82"/><stop offset="1" stop-color="#0B162B"/></linearGradient>
+          <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFE3A8"/><stop offset="1" stop-color="#F5B942"/></linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11.5" fill="url(#p)"/>
+        <rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F7C86A" stroke-opacity=".5" stroke-width="1.1"/>
+        <path d="M17.6 16.4h4.8l1.8 14.8h-8.4z" fill="url(#g)" fill-opacity=".2" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16.9 21.4h6.2M16.4 26.2h7.2" stroke="url(#g)" stroke-width="1.3" stroke-linecap="round" stroke-opacity=".68"/>
+        <path d="M16.6 16.4h6.8" stroke="url(#g)" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M20 14.6c-1-1.25-2.6-.85-2.6.75 0 1.3 2.6 2.7 2.6 2.7s2.6-1.4 2.6-2.7c0-1.6-1.6-2-2.6-.75z" fill="#FFE3A8"/>
+        <path d="M15.6 13.2L9.6 10.6M15.6 14.4l-5.4 2.1M24.4 13.2l6-2.6M24.4 14.4l5.4 2.1" stroke="url(#g)" stroke-width="1.45" stroke-linecap="round" stroke-opacity=".9"/>
+        <path d="M13.4 31.2h13.2" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><b>간병등대</b><i>CARE LIGHTHOUSE</i></div>
+    </div>
+    <div class="badge">확정 전 정부안 · 2026-12-09 공청회 · 건정심 후 확정</div>
+    <h1>요양병원 간병비,<br><em>2027년부터 얼마 내나</em></h1>
+    <p class="lede">간병료 4단계 + 관리료 2,193원 · 본인부담 20~30%<br>120일 초과 장기입원 36개월 곡선까지 딸깍 4번</p>
+    <ul>
+      <li>간병료 57,248~85,873원</li>
+      <li>본인부담 20~30%</li>
+      <li>120일 초과 최대 70%</li>
+      <li>서버 전송 0</li>
+    </ul>
+  </div>
+  <div class="right">
+    <div class="rhead">30일 본인부담 (정부안 · 20~30%)</div>
+    <div class="big">356,646 ~ 792,594원</div>
+    <div class="sub">하루 59,441~88,066원 × 30일 · 4단계~1단계</div>
+    <div class="row"><div class="nm">1대1 간병<small>기존 · 한 달 370만원</small></div><div class="am">3,700,000원</div></div>
+    <div class="row"><div class="nm">공동간병<small>기존 · 한 달 60~90만원</small></div><div class="am">600,000~900,000원</div></div>
+    <div class="row g"><div class="nm">2027 시범사업 (내 조건)<small>30일 · 본인부담률 30%</small></div><div class="am">534,969원</div></div>
+    <div class="steps" aria-hidden="true">
+      <b style="height:34%"></b><b style="height:34%"></b><b style="height:34%"></b><b style="height:34%"></b>
+      <b style="height:39%"></b><b style="height:39%"></b><b style="height:45%"></b><b style="height:45%"></b>
+      <b style="height:53%"></b><b style="height:53%"></b><b style="height:62%"></b><b style="height:62%"></b>
+      <b class="g" style="height:70%"></b><b class="g" style="height:70%"></b><b class="g" style="height:70%"></b><b class="g" style="height:70%"></b>
+    </div>
+    <div class="foot"><span>120일 초과 60일마다 부담률 +5%p · 240일 초과 +10%p</span><span>lighthouse.pickteller.com</span></div>
+  </div>
+</div>
+</body>
+</html>

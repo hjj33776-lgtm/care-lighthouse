@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>간병등대 — 2027 요양병원 간병급여 본인부담·장기입원 계산기 (확정 전 정부안)</title>
+<meta name="description" content="2027 요양병원 간병급여 시범사업 정부안(2026-12-09 공청회) 기준. 간병료 4단계 57,248~85,873원 + 간병관리료 2,193원, 본인부담 20~30%면 30일 35만~79만원. 120일 초과 장기입원 부담 곡선(36개월)과 기존 공동간병·1대1 간병 비교까지 딸깍 4번으로 계산합니다.">
+<link rel="canonical" href="https://lighthouse.pickteller.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1930">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="간병등대 CARE LIGHTHOUSE">
+<meta property="og:title" content="간병등대 — 2027 요양병원 간병비, 나는 얼마 내나 (확정 전 정부안)">
+<meta property="og:description" content="간병료 4단계 + 관리료 2,193원, 본인부담 20~30%, 120일 초과 60일마다 +5%p·최대 70%. 30일 본인부담과 36개월 장기입원 곡선을 한 화면에 계산.">
+<meta property="og:url" content="https://lighthouse.pickteller.com/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lighthouse.pickteller.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="간병등대 — 2027 요양병원 간병급여 본인부담·장기입원 계산기">
+<meta name="twitter:description" content="확정 전 정부안(2026-12-09 공청회) 기준. 30일 본인부담·장기입원 36개월 곡선·기존 간병비 비교.">
+<meta name="twitter:image" content="https://lighthouse.pickteller.com/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="app-css">__APP_CSS__</style>
+<style id="pf-mate">__PF_MATE_CSS__</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"간병등대 — 2027 요양병원 간병급여 본인부담·장기입원 계산기","url":"https://lighthouse.pickteller.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"보건복지부 2026-12-09 공청회 「요양병원 간병서비스 제도화 시범사업 추진계획」 정부안 기준으로 간병료 4단계·간병관리료·본인부담 20/30%·120일 초과 장기입원 부담률 상향과 간병료 감산을 계산하는 무료 모의 계산기."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년부터 요양병원 간병비에 건강보험이 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"아직 확정 전 정부안입니다. 보건복지부가 2026-12-09 공청회에서 추진계획(안)을 공개했고, 공청회 의견을 반영해 건강보험정책심의위원회 심의·의결로 최종 확정한 뒤 시범기관 공모·선정을 거쳐 2027년 상반기(이르면 2분기) 시범사업을 목표로 합니다. 2027년 대상은 병원형 20곳·병동형 315곳, 모두 335곳입니다."}},{"@type":"Question","name":"본인부담률은 20%인가요 30%인가요?","acceptedAnswer":{"@type":"Answer","text":"정부안은 20~30%를 제시했고 공청회 이후 공론화로 최종 결정한다고 밝혔습니다. 30일 기준 본인부담은 20%일 때 356,646~528,396원, 30%일 때 534,969~792,594원입니다."}},{"@type":"Question","name":"입원이 120일을 넘으면 부담이 어떻게 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"정부안은 120일 초과 시 60일마다 간병료를 2.5%씩 5단계(최대 12.5%) 감산하고 본인부담률을 5%p씩 올리며, 240일 초과부터는 10%p씩 올려 최대 70%까지 적용합니다. 의료급여 수급권자는 간병료 감산만 적용하고 부담률 상향은 적용하지 않습니다. 다만 시범사업 개시 6개월 뒤 시행을 검토하고, 최고도·고도 일부는 예외 기준을 마련할 예정입니다."}},{"@type":"Question","name":"진료비와 식대도 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 계산기는 간병수가(간병료+간병관리료)만 계산합니다. 진료비, 식대, 상급병실료와 그 밖의 비급여는 별도입니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#scan">계산기로 바로 가기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="간병등대 홈">
+      <span class="mark" aria-hidden="true"><!--PF_BRAND_MARK--></span>
+      <span class="brand-txt"><b>간병등대</b><i>CARE LIGHTHOUSE</i></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#scan">부담 계산기</a>
+      <a href="#longstay">장기입원</a>
+      <a href="#prepare">참여 병원·준비</a>
+      <a href="#rates">수가표</a>
+      <a href="#sources">출처</a>
+    </nav>
+    <a class="btn primary sm" href="#scan">내 부담 계산</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 히어로 ─────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">2027 요양병원 간병급여 시범사업 · 확정 전 정부안</p>
+        <h1>요양병원 간병비,<br>2027년부터 <em>나는 얼마 내나</em></h1>
+        <p class="lede">병원형·병동형, 간병인 배치 4단계, 본인부담률 20/30%, 입원일수만 고르면 <b>확정 전 정부안(2026-12-09 공청회)</b> 기준으로 30일 본인부담과 <b>120일을 넘긴 뒤의 월별 부담 곡선(36개월)</b>, 기존 공동간병·1대1 간병과의 차이까지 한 화면에 계산해요.</p>
+        <div class="statusline">
+          <span class="st warn">확정 전 정부안(2026-12-09 공청회)</span>
+          <span class="st info">건강보험정책심의위원회 심의 후 확정 · 이르면 2027 2분기</span>
+          <span class="st info">참여 병원 공모 전</span>
+        </div>
+        <ul class="chips">
+          <li>간병료 57,248~85,873원 + 관리료 2,193원</li>
+          <li>본인부담 20~30%</li>
+          <li>120일 초과 +5%p</li>
+          <li>최대 70%</li>
+          <li>입력값 서버 전송 0</li>
+        </ul>
+        <p class="hero-note">보건복지부 2026-12-09 공청회 보도자료·자료집과 주요 언론 보도를 2026-12-20에 대조했어요. 의료·요양 판단이 아닌 모의 계산 참고용이고, 확정안이 나오면 수치를 바로 고쳐요.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#scan">내 부담 계산하기</a>
+          <a class="btn ghost" href="#longstay">장기입원 규칙부터 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 392" role="presentation">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C3561"/><stop offset=".55" stop-color="#12264A"/><stop offset="1" stop-color="#0A172F"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#163A6E"/><stop offset="1" stop-color="#071428"/></linearGradient>
+            <radialGradient id="lamph" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".95"/><stop offset=".42" stop-color="#F5B942" stop-opacity=".45"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></radialGradient>
+            <linearGradient id="beamg" x1="1" y1=".5" x2="0" y2=".5"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".50"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/></linearGradient>
+            <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6EEDF"/><stop offset=".55" stop-color="#DCCAB0"/><stop offset="1" stop-color="#A39074"/></linearGradient>
+          </defs>
+          <rect x="1" y="1" width="438" height="390" rx="26" fill="url(#sky)"/>
+          <rect x="1.5" y="1.5" width="437" height="389" rx="25.5" fill="none" stroke="#F5B942" stroke-opacity=".28"/>
+          <circle cx="64" cy="64" r="1.3" fill="#DCE6F5" opacity=".55"/>
+          <circle cx="404" cy="44" r="1.6" fill="#DCE6F5" opacity=".6"/>
+          <circle cx="376" cy="86" r="1.1" fill="#DCE6F5" opacity=".45"/>
+          <circle cx="198" cy="42" r="1.2" fill="#DCE6F5" opacity=".4"/>
+          <circle cx="150" cy="64" r="1" fill="#DCE6F5" opacity=".35"/>
+
+          <text x="24" y="34" fill="#F7C86A" font-size="10.5" font-weight="700" letter-spacing=".14em">CARE LIGHTHOUSE · 2027 정부안</text>
+          <text x="24" y="62" fill="#FFFFFF" font-size="20" font-weight="780" letter-spacing="-.025em">요양병원 간병비, 건강보험으로</text>
+          <text x="24" y="82" fill="#9FB3CE" font-size="10.4" font-weight="560">확정 전 정부안 · 2026-12-09 공청회 · 건정심 후 확정</text>
+
+          <!-- 바다 -->
+          <rect x="1" y="252" width="438" height="138" fill="url(#sea)"/>
+          <line x1="1" y1="252" x2="439" y2="252" stroke="#7DE3C0" stroke-opacity=".28"/>
+          <path d="M24 268q14-6 28 0t28 0 28 0 28 0" stroke="#BFE9F5" stroke-opacity=".25" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M60 284q12-5 24 0t24 0 24 0" stroke="#BFE9F5" stroke-opacity=".18" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+          <!-- 빛살 -->
+          <polygon class="beam" points="322,128 150,86 150,176 322,140" fill="url(#beamg)"/>
+          <polygon class="beam" points="322,131 214,108 214,152 322,138" fill="#FFE3A8" fill-opacity=".20"/>
+          <polygon class="beam" points="338,128 438,104 438,156 338,140" fill="#FFE3A8" fill-opacity=".14"/>
+          <circle class="lamp-glow" cx="330" cy="134" r="72" fill="url(#lamph)"/>
+
+          <!-- 등대 -->
+          <path d="M311 252L318 148h24l7 104z" fill="url(#tower)"/>
+          <path d="M316.4 178h27.2M314.6 204h30.8M328 200h4v7h-4z" stroke="#7A664C" stroke-width="2.6" opacity=".42" fill="none"/>
+          <rect x="318" y="168" width="24" height="8" rx="2" fill="#8E7A5E"/>
+          <rect x="314" y="143" width="32" height="6" rx="2" fill="#C9B698"/>
+          <rect x="321" y="119" width="18" height="24" rx="3" fill="#FFE3A8"/>
+          <path d="M330 136.4c-2.2-2.8-5.8-1.9-5.8 1.7 0 2.9 5.8 6 5.8 6s5.8-3.1 5.8-6c0-3.6-3.6-4.5-5.8-1.7z" fill="#E0901F"/>
+          <path d="M318 119L330 104l12 15z" fill="#8E7A5E"/>
+          <path d="M330 104V96" stroke="#C9B698" stroke-width="2" stroke-linecap="round"/>
+          <rect x="326" y="236" width="8" height="16" rx="3.5" fill="#4A3A28"/>
+          <text x="40" y="228" fill="#8FE3D0" font-size="10.2" font-weight="700">120일 초과 시 최대 70%</text>
+          <text x="40" y="242" fill="#7E93B0" font-size="9.2">60일마다 간병료 −2.5% · 부담률 +5%p</text>
+
+          <!-- 하단 숫자 패널 -->
+          <rect x="22" y="298" width="396" height="74" rx="16" fill="#08142A" fill-opacity=".78" stroke="#F5B942" stroke-opacity=".35"/>
+          <text x="40" y="320" fill="#9FB3CE" font-size="9.6" font-weight="640">30일 본인부담 (정부안 · 본인부담률 20~30%)</text>
+          <text x="40" y="346" fill="#FFE3A8" font-size="19.5" font-weight="800" letter-spacing="-.02em">356,646 ~ 792,594원</text>
+          <text x="40" y="362" fill="#9FB3CE" font-size="8.6">간병료 57,248~85,873원 + 간병관리료 2,193원 = 하루 59,441~88,066원</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 딸깍이 + 쉬운 말 사전 ─────────────── -->
+  <!--PF_MATE-->
+
+  <!-- ── 계산 워크스페이스 ─────────────────── -->
+  <section class="sec" id="scan">
+    <div class="print-only print-head">
+      <b>간병등대 — 2027 요양병원 간병급여 본인부담 요약</b>
+      <span>인쇄일 <span id="print-date"></span> · 확정 전 정부안(2026-12-09 공청회) · 건정심 심의 후 확정 · 이르면 2027 2분기 · 참여 병원 공모 전 · 모의 계산 참고용(의료·요양 판단 아님)</span>
+    </div>
+    <div class="sec-head">
+      <p class="kicker">모의 계산 · 딸깍 4번</p>
+      <h2>네 가지만 고르면, 30일 부담과 36개월 곡선이 보입니다</h2>
+      <p class="sub"><b>병원형/병동형 · 간병인 배치 4단계 · 본인부담률 20/30% · 입원일수</b>를 고르세요. 결과는 바로 옆에서 실시간으로 바뀌고, 120일을 넘기면 부담률이 어떻게 오르는지 그래프로 보여 드려요.</p>
+    </div>
+
+    <div class="work">
+      <!-- 입력 -->
+      <form class="panel form-panel" id="form" novalidate onsubmit="return false">
+        <div class="step">
+          <div class="step-head"><span class="step-n">1</span><h3>시범사업 참여 유형</h3><span>수가·부담률은 유형과 무관</span></div>
+          <div class="opt-grid two" role="radiogroup" aria-label="시범사업 참여 유형">
+            <button type="button" class="opt" data-type="hospital" role="radio" aria-checked="false">
+              <span class="opt-t">병원형 <i>2027년 20곳</i></span>
+              <span class="opt-d">요양병원 <b>전체 입원병상</b>이 대상. 전문특화형(중증·희귀난치 50%↑) 또는 의료집중형(고도 이상 60%↑).</span>
+            </button>
+            <button type="button" class="opt is-on" data-type="ward" role="radio" aria-checked="true">
+              <span class="opt-t">병동형 <i>2027년 315곳</i></span>
+              <span class="opt-d">병원 안에 <b>전담병동</b>을 따로 둠. 최소 20병상·4~6인실, 고도 이상 40%↑, 100병상 이상.</span>
+            </button>
+          </div>
+          <p class="hint">병원은 두 유형 가운데 <b>하나만</b> 참여할 수 있어요. 정부안에는 유형에 따른 수가·부담률 차이가 없어서, 아래 계산은 유형과 상관없이 같아요(유형은 참여 병원 조건·준비물에 반영).</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">2</span><h3>간병인 배치 4단계</h3><span>하루 간병료</span></div>
+          <div class="opt-grid" role="radiogroup" aria-label="간병인 배치 4단계">
+            <button type="button" class="opt tier" data-tier="1" role="radio" aria-checked="false">
+              <span class="tier-n">1단계</span>
+              <span class="tier-main"><b>1:1.2 이하</b><small>간병인 1인당 환자 1.2명 이하 · 3교대 기준 4.32명</small></span>
+              <span class="tier-fee"><b>85,873</b><i>가장 촘촘하게 돌볼 때</i></span>
+            </button>
+            <button type="button" class="opt tier" data-tier="2" role="radio" aria-checked="false">
+              <span class="tier-n">2단계</span>
+              <span class="tier-main"><b>1:1.2 초과 ~ 1:1.4 이하</b><small>간병인 1인당 환자 1.4명 이하 · 3교대 기준 5.04명</small></span>
+              <span class="tier-fee"><b>73,605</b><i>촘촘한 편</i></span>
+            </button>
+            <button type="button" class="opt tier" data-tier="3" role="radio" aria-checked="false">
+              <span class="tier-n">3단계</span>
+              <span class="tier-main"><b>1:1.4 초과 ~ 1:1.6 이하</b><small>간병인 1인당 환자 1.6명 이하 · 3교대 기준 5.76명</small></span>
+              <span class="tier-fee"><b>64,404</b><i>중간 배치</i></span>
+            </button>
+            <button type="button" class="opt tier is-on" data-tier="4" role="radio" aria-checked="true">
+              <span class="tier-n">4단계</span>
+              <span class="tier-main"><b>1:1.6 초과 ~ 1:1.8 이하</b><small>간병인 1인당 환자 1.8명 이하 · 3교대 기준 6.48명</small></span>
+              <span class="tier-fee"><b>57,248</b><i>가장 일반적인 배치</i></span>
+            </button>
+          </div>
+          <p class="hint">“1:1.2”는 <b>간병인 1명이 맡는 환자 수</b>예요(작을수록 촘촘). 모든 단계에 <b>간병관리료 하루 2,193원</b>이 더해져요. 병원이 어떤 배치를 운영하는지는 병원에 확인하세요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">3</span><h3>본인부담률</h3><span>정부안 20~30%</span></div>
+          <div class="seg" role="group" aria-label="본인부담률">
+            <button type="button" class="seg-btn" data-rate="20" aria-pressed="false">20%<small>공청회서 요구된 쪽</small></button>
+            <button type="button" class="seg-btn" data-rate="30" aria-pressed="true">30%<small>정부안 상한</small></button>
+          </div>
+          <p class="hint">자료집은 20~30%를 제시하고 <b>“공청회 이후 공론화로 최종 결정”</b>이라고 적었어요. 공청회에서 병원·환자단체는 20%로 낮춰야 한다고 요구했어요.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">4</span><h3>예상 입원일수</h3><span>최대 36개월</span></div>
+          <div class="daysbox"><output id="days-out" for="days">30일</output><span id="days-sub">= 1개월차 · 1개월 0일</span></div>
+          <input id="days" type="range" min="1" max="1080" step="1" value="30" aria-label="예상 입원일수(일)">
+          <div class="inline-num">
+            <label for="days-num">직접 입력</label>
+            <input id="days-num" type="number" min="1" max="1080" step="1" value="30" inputmode="numeric">
+            <span>일</span>
+          </div>
+          <div class="qchips" aria-label="자주 쓰는 입원일수">
+            <button type="button" class="qchip" data-days="30">30일</button>
+            <button type="button" class="qchip" data-days="120">120일</button>
+            <button type="button" class="qchip" data-days="180">180일</button>
+            <button type="button" class="qchip" data-days="240">240일</button>
+            <button type="button" class="qchip" data-days="360">360일</button>
+            <button type="button" class="qchip" data-days="720">720일(2년)</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-n">5</span><h3>급여 유형</h3><span>경감 비율은 미정</span></div>
+          <select id="coverage" aria-label="급여 유형">
+            <option value="general">건강보험 가입자 (일반)</option>
+            <option value="medical">의료급여 수급권자</option>
+            <option value="near">차상위계층</option>
+          </select>
+          <p class="hint" id="cov-hint"></p>
+        </div>
+
+        <div class="actions no-print">
+          <button class="btn ghost sm" type="button" id="reset">예시값으로 되돌리기</button>
+          <button class="btn ghost sm" type="button" id="share-btn">이 조건 링크 복사</button>
+          <button class="btn ghost sm" type="button" id="print-btn">A4로 인쇄</button>
+        </div>
+      </form>
+
+      <!-- 결과 -->
+      <aside class="result" id="result" aria-live="polite" aria-label="계산 결과">
+        <div class="verdict" id="verdict">
+          <p class="vk">30일 본인부담 예상 <i>확정 전 정부안</i></p>
+          <p class="vmain" id="v-main">0원</p>
+          <p class="vsub" id="v-sub"></p>
+          <p class="vsub" id="v-alt" style="margin-top:4px"></p>
+          <div class="vchips">
+            <span class="vchip warn">확정 전 정부안(2026-12-09 공청회)</span>
+            <span class="vchip">건정심 심의 후 확정 · 이르면 2027 2분기</span>
+            <span class="vchip">참여 병원 공모 전</span>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi hi"><span class="k">30일 본인부담</span><b class="v" id="k-month">0원</b><span class="s" id="k-month-s"></span></div>
+          <div class="kpi"><span class="k">하루 본인부담</span><b class="v" id="k-day">0원</b><span class="s" id="k-day-s"></span></div>
+          <div class="kpi"><span class="k">30일 간병수가</span><b class="v" id="k-total">0원</b><span class="s" id="k-total-s"></span></div>
+          <div class="kpi gr"><span class="k">30일 공단 부담</span><b class="v" id="k-ins">0원</b><span class="s" id="k-ins-s"></span></div>
+        </div>
+
+        <div class="panel">
+          <p class="pt">하루 간병수가 → 내가 내는 돈 <span>30일 기준</span></p>
+          <ul class="brk-list" id="brk-list"></ul>
+        </div>
+
+        <div class="panel">
+          <p class="pt">입원 기간 전체로 보면 <span>입력한 입원일수 기준</span></p>
+          <div class="stay-grid">
+            <div class="stay-box"><span>입원 <b id="st-days" style="display:inline">30일</b> 누적 본인부담</span><b id="st-total">0원</b><i id="st-avg"></i></div>
+            <div class="stay-box"><span id="st-cum120-s">120일까지 누적</span><b id="st-cum120">0원</b><i>기본 부담률 적용</i></div>
+            <div class="stay-box"><span>120일 초과 추가 부담</span><b id="st-extra">0원</b><i id="st-extra-s"></i></div>
+          </div>
+          <p class="stay-note" id="stay-note"></p>
+        </div>
+
+        <div class="panel">
+          <p class="pt">기존 사적 간병과 한 달 부담 비교 <span>30일 기준 · 복지부 제시 기존 간병비</span></p>
+          <div class="cmp-list" id="cmp-bars"></div>
+          <p class="cmp-sum" id="cmp-sum"></p>
+          <p class="cmp-foot">기존 간병비는 복지부가 제시한 한 달 기준 수치예요(공동간병 60~90만원, 1대1 370만원). 병원·병실·지역에 따라 다르고, 시범사업에서는 간병료가 건강보험에 넣어져 <b>본인부담률만큼만</b> 내게 되는 구조예요.</p>
+        </div>
+
+        <div class="panel chart-card">
+          <div class="chart-head">
+            <h3>장기입원 36개월 — 월별 본인부담 곡선</h3>
+            <span id="chart-range"></span>
+          </div>
+          <div class="chart-wrap" id="chart-wrap">
+            <div id="chart"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="legend">
+            <span class="lg-a"><i></i>월 본인부담(30일)</span>
+            <span class="lg-c"><i></i>120·240일 경계</span>
+            <span class="lg-b"><i></i><span id="lg-now">내 입원일</span></span>
+          </div>
+          <p class="chart-foot">그래프를 짚으면 그 달의 부담률·간병료·하루 부담이 보여요. 120일을 넘기면 60일마다 부담이 한 칸씩 오르고, 70% 상한에 닿으면 더 오르지 않아요. <a href="#longstay">구간별 표로 보기 ↓</a></p>
+          <details class="monthly">
+            <summary>36개월 월별 표 펼치기</summary>
+            <div class="tablewrap">
+              <table class="mtable" aria-label="36개월 월별 본인부담 표">
+                <caption id="mtable-cap"></caption>
+                <tbody id="mtable"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <p class="result-note">※ <b>모의 계산 참고용</b>이에요. 이 금액은 <b>간병수가(간병료+간병관리료)</b>만 계산한 것이고 <b>진료비·식대·상급병실료</b>, 그 밖의 비급여는 별도예요. 확정 전 정부안(2026-12-09 공청회) 기준이며, 건강보험정책심의위원회 심의·확정과 참여 병원 공모·선정에 따라 달라져요. 의료·요양 판단이 아닌 참고용 계산이에요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── 장기입원 ───────────────────────────── -->
+  <section class="sec" id="longstay">
+    <div class="sec-head">
+      <p class="kicker">120일 · 240일 장기입원</p>
+      <h2>입원이 넉 달을 넘으면, 부담이 어떻게 오르나</h2>
+      <p class="sub">정부안은 <b>120일을 넘긴 입원</b>을 기준으로 간병료를 줄이고 본인부담률을 올리되, <b>최대 70%</b>에서 멈추게 했어요. 아래 표는 지금 위에서 고른 조건(단계·부담률)으로 계산한 값이에요.</p>
+    </div>
+
+    <div class="long-grid">
+      <div class="long-cards">
+        <article class="lcard">
+          <span class="tag">어떻게 오르나</span>
+          <h3>60일마다 간병료 −2.5% · 부담률 +5%p</h3>
+          <p>120일을 넘으면 <b>60일 단위</b>로 ① 간병료를 2.5%씩 <b>5단계까지</b> 줄이고(최대 −12.5%) ② 본인부담률을 5%p씩 올려요. <b>240일을 넘으면 10%p씩</b> 더 올려 <b>70%에서 멈춰요</b>. 간병관리료(2,193원)는 그대로예요.</p>
+        </article>
+        <article class="lcard">
+          <span class="tag">예외 · 미정</span>
+          <h3>의료급여는 부담률 상향 미적용 · 최고도 예외는 미정</h3>
+          <p><b>의료급여 수급권자</b>는 간병료 감산은 적용하되 <b>부담률 상향은 적용하지 않아요</b>. <b>최고도·고도 일부</b> 환자는 장기입원 규칙에서 빼는 기준·절차를 마련할 예정이지만 <b>내용은 아직 미정</b>이에요.</p>
+        </article>
+        <article class="lcard">
+          <span class="tag">언제부터</span>
+          <h3>시범사업 개시 6개월 뒤 시행을 “검토”</h3>
+          <p>정부안은 이 장기입원 규칙을 <b>시범사업 개시 6개월이 지난 뒤 시행</b>하는 방안을 검토한다고 적었어요. 즉 시범사업 첫 6개월은 적용 시점이 달라질 수 있어 이 계산은 <b>규칙이 적용된다고 가정</b>한 값이에요.</p>
+        </article>
+      </div>
+
+      <div class="ltable-wrap">
+        <div class="ltable-scroll">
+          <table class="ltable" aria-label="장기입원 구간별 본인부담 표">
+            <caption id="lstable-cap"></caption>
+            <thead>
+              <tr><th>입원 기간</th><th>간병료 감산</th><th>본인부담률</th><th>하루 간병료</th><th>하루 본인부담</th><th>30일 본인부담</th></tr>
+            </thead>
+            <tbody id="lstable"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="lnote">※ 1~120일 구간은 모든 단계에서 기본 수가·기본 부담률이에요. 감산은 <b>간병료에만</b> 적용하고 간병관리료(2,193원)는 그대로 두었어요(자료집 문구 기준). 부담률 상한에 닿으면 더 이상 오르지 않아요. 확정 전 정부안이며, 최종 확정·고시로 달라질 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- ── 참여 병원 · 준비 ───────────────────── -->
+  <section class="sec" id="prepare">
+    <div class="sec-head">
+      <p class="kicker">시범사업 참여 병원 · 입원 준비</p>
+      <h2>전국 335곳부터 — 우리 병원도 대상인가</h2>
+      <p class="sub">2027년 시범사업은 전국 요양병원 1,272곳 중 <b>335곳(26.3%)</b>에서 시작해요. 참여 병원 공모는 <b>아직 전</b>이고, 환자도 <b>최고도·고도·요양병원군</b>부터 차례로 넓혀요.</p>
+    </div>
+
+    <div class="prep-grid">
+      <div class="pcard">
+        <h3>병원형 · 병동형, 무엇이 다른가</h3>
+        <p class="psub">병원은 두 유형 가운데 하나만 골라 참여할 수 있어요. 정부안에 유형별 수가·부담률 차이는 없어요.</p>
+        <div class="pstat">
+          <div><span>병원형 (2027년)</span><b>20곳</b><i>2030년까지 50곳 이상 · 전체 입원병상</i></div>
+          <div><span>병동형 (2027년)</span><b>315곳</b><i>2030년까지 500곳 이상 · 전담병동</i></div>
+          <div class="tot"><span>2027년 합계</span><b>335곳</b><i>전국 요양병원 1,272곳의 26.3%</i></div>
+          <div><span>대상 환자 (2027년)</span><b>최고도 · 고도</b><i>+ 통합판정 요양병원군 · 2028년부터 중도 일부</i></div>
+        </div>
+        <ul class="plist">
+          <li><b>병원형</b> — 요양병원 전체 입원병상을 대상. 전문특화형(중증·희귀·난치질환자 50%↑) 또는 의료집중형(고도 이상 환자 60%↑). 2030년 50곳 이상.</li>
+          <li><b>병동형</b> — 물리적으로 구분한 전담병동(최소 20병상, 4~6인실). 고도 이상 환자 40%↑, 허가 병상 100병상 이상. 2030년 500곳 이상.</li>
+          <li><b>참여기관 기본 요건</b> — 인증 또는 조건부 인증, 요양병원 입원급여 적정성 평가 1~3등급, 총 의료수익 대비 급여진료비 70% 이상, 9인 이상 병실 미운영.</li>
+          <li><b>간병인 직접 고용 또는 적법한 파견</b>이 간병급여 요건이에요. 간병인 표준교육과정은 총 16시간으로 개발하고, 2027년부터 이행 현황도 점검해요.</li>
+          <li><b>2028년부터</b> 치매·파킨슨병·산정특례 대상자 등 <b>중도 환자 일부</b>로 대상을 넓혀요.</li>
+        </ul>
+        <p class="pnote">※ 위 요건은 공청회 자료집을 언론이 정리한 내용을 바탕으로 한 <b>정부안</b>이에요. 병원형 자료집에는 “중도 이상~선택입원군 30~100% 차등 적용”이라는 별도 표기도 있어요(대상·조건 미확정). 이 계산기는 20~30% 적용 대상(최고도·고도·요양병원군 등) 기준이에요.</p>
+      </div>
+
+      <div class="pcard">
+        <h3>입원 준비 체크리스트</h3>
+        <p class="psub">하나씩 확인하며 체크하세요. 체크 상태는 <b>이 브라우저에만</b> 저장돼요(서버 전송 0).</p>
+        <div class="checklist" id="checklist">
+          <label class="cl-item"><input type="checkbox" id="cl1"><span id="cl-type"></span></label>
+          <label class="cl-item"><input type="checkbox" id="cl2"><span>환자분류가 <b>최고도·고도</b> 또는 통합판정 <b>요양병원군</b>에 해당해요 <b>(2027년 대상)</b> — 실제 판정은 사후에 이뤄져요</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl3"><span>병원이 간병인을 <b>직접 고용</b>하거나 <b>적법한 파견</b>으로 확보하고 있어요 <b>(간병급여 요건)</b></span></label>
+          <label class="cl-item"><input type="checkbox" id="cl4"><span>간병인이 <b>표준교육 16시간</b>을 이수했는지 확인했어요</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl5"><span>입원이 <b>120일을 넘을 것 같아요</b> — 120일 초과 부담률 상향(시범 개시 6개월 뒤 시행 검토)을 알고 있어요</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl6"><span><b>진료비·식대·상급병실료</b>는 이 금액에 포함되지 않아요 — 한 달 총 병원비를 따로 확인했어요</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl7"><span><b>의료급여·차상위</b>라면 추가 경감(비율 미정)과 장기입원 예외를 병원·공단에 확인해요</span></label>
+          <label class="cl-item"><input type="checkbox" id="cl8"><span>시범사업은 <b>참여 병원 공모 전</b>이고 <b>확정 전 정부안</b>이에요 — 확정안이 나오면 다시 확인할게요</span></label>
+        </div>
+        <div class="cl-top no-print">
+          <div class="cl-bar" aria-hidden="true"><i id="cl-bar-i"></i></div>
+          <span class="cl-count" id="cl-count">0 / 8 완료</span>
+          <button type="button" class="cl-reset" id="cl-reset">체크 비우기</button>
+        </div>
+        <p class="cl-save no-print">저장 위치: 이 브라우저의 로컬 저장소(localStorage) 한 곳뿐이에요. 다른 기기와 동기화되지 않고, 브라우저 기록을 지우면 함께 사라져요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 수가표 ─────────────────────────────── -->
+  <section class="sec" id="rates">
+    <div class="sec-head">
+      <p class="kicker">수가표 · 2026-12-09 공청회안</p>
+      <h2>간병료 4단계 + 간병관리료 2,193원</h2>
+      <p class="sub">간병급여는 <b>하루 단위 정액 간병료</b>에 <b>간병관리료</b>를 더한 구조예요. 수가는 1년 단위로 조정한다고 밝혔어요.</p>
+    </div>
+
+    <div class="rates-wrap">
+      <div class="rates-scroll">
+        <table class="rtable" aria-label="간병료 4단계 수가표">
+          <caption>하루 기준 · 정부안(2026-12-09 공청회 자료집)</caption>
+          <thead><tr><th>단계</th><th>간병인 1인당 환자 수</th><th>3교대 기준 주간 평균 환자</th><th>하루 간병료</th><th>+ 간병관리료</th><th>하루 간병수가</th></tr></thead>
+          <tbody id="rate-tbody">
+            <tr data-tier="1"><td>1단계</td><td>1:1.2 이하</td><td>4.32명</td><td class="amt">85,873원</td><td>2,193원</td><td class="amt">88,066원</td></tr>
+            <tr data-tier="2"><td>2단계</td><td>1:1.2 초과 ~ 1:1.4 이하</td><td>5.04명</td><td class="amt">73,605원</td><td>2,193원</td><td class="amt">75,798원</td></tr>
+            <tr data-tier="3"><td>3단계</td><td>1:1.4 초과 ~ 1:1.6 이하</td><td>5.76명</td><td class="amt">64,404원</td><td>2,193원</td><td class="amt">66,597원</td></tr>
+            <tr data-tier="4"><td>4단계</td><td>1:1.6 초과 ~ 1:1.8 이하</td><td>6.48명</td><td class="amt">57,248원</td><td>2,193원</td><td class="amt">59,441원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="range-cards">
+      <div class="range-card">
+        <div class="rc-t">본인부담률 20% · 30일 기준</div>
+        <b>356,646 ~ 528,396원</b>
+        <span>하루 59,441~88,066원의 20%. 4단계·1단계 순서.</span>
+      </div>
+      <div class="range-card">
+        <div class="rc-t">본인부담률 30% · 30일 기준</div>
+        <b>534,969 ~ 792,594원</b>
+        <span>하루 59,441~88,066원의 30%. 4단계·1단계 순서.</span>
+      </div>
+    </div>
+    <p class="lnote">※ 자료집은 수가 검증 과정에서 <b>수가 수준과 인력 배치 기준이 소폭 바뀔 수 있다</b>고 밝혔어요. 본인부담률도 “공청회 이후 공론화를 통해 최종 결정”으로 적혀 있어 <b>확정 전 정부안</b>이에요.</p>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────── -->
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <p class="kicker">FAQ</p>
+      <h2>헷갈리는 부분만 짧게</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>2027년부터 요양병원 간병비에 건강보험이 적용되나요?</summary>
+        <div class="fa">아직 <b>확정 전 정부안</b>이에요. 보건복지부가 2026-12-09 공청회에서 「요양병원 간병서비스 제도화 시범사업 추진계획(안)」을 공개했고, 공청회 의견을 반영해 <b>건강보험정책심의위원회 심의·의결</b>로 최종 확정한 뒤 <b>시범기관 공모·선정</b>을 거쳐 <b>2027년 상반기(이르면 2분기)</b> 시범사업을 목표로 해요. 2027년 대상은 병원형 20곳·병동형 315곳, 모두 335곳이에요.</div>
+      </details>
+      <details>
+        <summary>본인부담률은 20%인가요, 30%인가요?</summary>
+        <div class="fa">정부안은 <b>20~30%</b>를 제시했어요. 자료집에는 “공청회 이후 공론화를 통해 최종 결정”이라고 적혀 있고, 30일 기준 본인부담은 20%일 때 <b>356,646~528,396원</b>, 30%일 때 <b>534,969~792,594원</b>이에요. 공청회에서 병원·환자단체는 20%로 낮춰야 한다고 요구했어요. 위 계산기에서 20%/30%를 바꿔 가며 볼 수 있어요.</div>
+      </details>
+      <details>
+        <summary>120일을 넘기면 정말 부담이 오르나요?</summary>
+        <div class="fa">정부안에는 입원 <b>120일 초과</b> 시 60일마다 <b>간병료 −2.5%(5단계, 최대 −12.5%)</b>, <b>본인부담률 +5%p</b>, <b>240일 초과</b>부터는 <b>+10%p씩</b> 올려 <b>최대 70%</b>까지 올리는 방안이 담겼어요. 다만 <b>시범사업 개시 6개월 뒤 시행을 검토</b>한다고 했고, <b>최고도·고도 일부 환자</b>는 예외 기준을 마련할 예정이에요(미정).</div>
+      </details>
+      <details>
+        <summary>의료급여 수급자와 차상위계층은요?</summary>
+        <div class="fa"><b>의료급여 수급권자</b>는 간병료 감산은 적용하되 <b>본인부담률 상향은 적용하지 않기로</b> 했어요. 의료급여·차상위계층은 <b>추가로 경감</b>하는 방안도 담겼지만 <b>경감 비율은 아직 미정</b>이에요. 그래서 이 계산기는 추가 경감 <b>전</b> 금액을 보여 주고, 의료급여를 고르면 부담률 상향을 빼고 계산해요. 차상위의 부담률 상향 예외 여부도 명시되지 않아 일반 기준으로 계산해요.</div>
+      </details>
+      <details>
+        <summary>병원형과 병동형은 뭐가 다른가요?</summary>
+        <div class="fa"><b>병원형</b>은 요양병원 <b>전체 입원병상</b>이 대상이에요(2027년 20곳). 전문특화형(중증·희귀·난치 50% 이상)과 의료집중형(고도 이상 60% 이상)으로 나뉘어요. <b>병동형</b>은 병원 안에 물리적으로 구분한 <b>전담병동</b>(최소 20병상, 4~6인실)에서만 시범사업을 해요(2027년 315곳, 고도 이상 40% 이상, 100병상 이상). 두 유형은 중복 참여할 수 없고, 정부안에 유형별 수가·부담률 차이는 없어요. 다만 자료집에 병원형의 “중도 이상~선택입원군 30~100% 차등 적용” 표기가 있어, 이 계산기는 20~30% 적용 대상 기준으로 계산해요.</div>
+      </details>
+      <details>
+        <summary>진료비·식대도 이 금액에 들어 있나요?</summary>
+        <div class="fa">아니요. 이 계산기는 <b>간병수가(간병료+간병관리료)</b>만 다뤄요. <b>진료비, 식대, 상급병실료</b>, 그 밖의 비급여는 별도예요. 한 달 총 병원비는 병원에 직접 확인하세요.</div>
+      </details>
+      <details>
+        <summary>계산 금액과 실제 병원비가 다를 수 있나요?</summary>
+        <div class="fa">네. 이 도구는 2026-12-09 공청회 자료집과 보도자료의 숫자를 그대로 옮긴 <b>모의 계산 참고용</b>이에요. 확정안·고시가 나오면 수치를 갱신해요. 감산은 <b>간병료에만</b> 적용하고 간병관리료(2,193원)는 그대로 두었어요(자료집 문구 기준). 환자분류·참여 병원 여부·사후 판정, 병실 종류에 따라 실제 부담은 달라질 수 있어요.</div>
+      </details>
+      <details>
+        <summary>왜 이 계산기는 의료·요양 판단을 하지 않나요?</summary>
+        <div class="fa">이 도구는 <b>금액을 어림해 보는 계산기</b>예요. 입원 필요성, 환자분류(최고도·고도), 요양병원 적합성 같은 <b>의료·요양 판단</b>은 의사·병원·심사 기관의 몫이에요. 치료·입원 결정은 반드시 의료진과 상의하세요.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 출처 ──────────────────────────────── -->
+  <section class="sec" id="sources">
+    <div class="sec-head">
+      <p class="kicker">출처 · 확인일 2026-12-20</p>
+      <h2>숫자는 여기서 가져왔습니다</h2>
+      <p class="sub">검색 요약이 아니라 보건복지부 보도자료·공청회 자료집과 주요 언론 보도를 대조했어요. 확정안이 나오면 이 표와 계산기를 함께 고쳐요.</p>
+    </div>
+    <div class="sources-wrap">
+      <table class="sources">
+        <thead><tr><th>항목</th><th>근거</th><th>확인일</th></tr></thead>
+        <tbody>
+          <tr><td>시범사업 추진계획(안) 공개 · 공청회 개최 (2026-12-09)</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792933" target="_blank" rel="noopener">보건복지부 보도자료 「요양병원 간병서비스 제도화 시범사업 추진계획 마련 위한 대국민 공청회 개최」(2026-12-09)</a> · <a href="https://www.mohw.go.kr/board.es?mid=a10503000000&amp;bid=0027&amp;act=view&amp;list_no=1492850" target="_blank" rel="noopener">복지부 공청회 자료집(별첨)</a></td><td>2026-12-20</td></tr>
+          <tr><td>간병료 4단계 57,248~85,873원 · 간병관리료 2,193원 · 하루 59,441~88,066원 · 30일 본인부담 356,646~528,396원(20%) / 534,969~792,594원(30%)</td><td><a href="https://www.yna.co.kr/view/AKR20261209065251530" target="_blank" rel="noopener">연합뉴스 2026-12-09 「요양병원 간병비 급여화 “부담감소 글쎄”…장기입원땐 최대 70%」</a></td><td>2026-12-20</td></tr>
+          <tr><td>120일 초과 60일마다 간병료 2.5% 감산(5단계) · 부담률 +5%p · 240일 초과 +10%p · 최대 70% · 의료급여 부담률 상향 미적용</td><td><a href="https://www.yna.co.kr/view/AKR20261209065200530" target="_blank" rel="noopener">연합뉴스 2026-12-09 「요양병원 입원 넉달 넘어가면 간병료 차감…환자 부담 증가」</a> · <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008885449" target="_blank" rel="noopener">SBS 2026-12-09</a></td><td>2026-12-20</td></tr>
+          <tr><td>병원형 20곳 · 병동형 315곳(4~6인실·20병상) · 2027년 상반기 목표 · 2028년 중도 일부 확대 · 간병인 직접 고용·적법 파견 요건</td><td><a href="https://www.mt.co.kr/thebio/2026/12/09/2026120910405850198" target="_blank" rel="noopener">머니투데이 2026-12-09 「요양병원 간병급여 시범사업안…月 본인부담 36만~79만원」</a> · <a href="https://www.newsis.com/view/NISX20261209_0003901797" target="_blank" rel="noopener">뉴시스 2026-12-09</a></td><td>2026-12-20</td></tr>
+          <tr><td>의료최고도·고도·통합판정 요양병원군(2027) · 120일 기준 · 60일마다 2.5%·5%p · 240일 초과 10%p</td><td><a href="https://www.healthcarejournal.co.kr/news/view.php?bIdx=3095" target="_blank" rel="noopener">헬스케어저널 2026-12-09 「요양병원 간병비 부담 확 낮아진다…건강보험 적용 시범사업 내년 시작」</a> · <a href="https://drnews.co.kr/article/1851" target="_blank" rel="noopener">Dr.News 2026-12-10</a></td><td>2026-12-20</td></tr>
+          <tr><td>간병료 4단계 표(3교대 기준 주간 평균 환자 수 4.32·5.04·5.76·6.48명) · 병원형/병동형 요건(고도 이상 60%·40%, 선택입원군 20%·30% 미만, 100병상)</td><td><a href="https://ootcha.kr/nursing-hospital-caregiver-insurance-pilot-2027/" target="_blank" rel="noopener">읏차 2026-12-10 「요양병원 간병비 건강보험 시범사업, 본인부담 20~30% 안」</a> · <a href="https://dailymedi.com/news/news_view.php?ca_id=2202&amp;wr_id=943507" target="_blank" rel="noopener">데일리메디 2026-12-09</a></td><td>2026-12-20</td></tr>
+          <tr><td>“확정 발표 없음”(2026-12-14 기준) · 병원형 ‘중도 이상~선택입원군 30~100% 차등 적용’ 표기 · 수가 검증 과정에서 소폭 변동 가능</td><td><a href="https://hbmnews.com/news/23" target="_blank" rel="noopener">병원경영뉴스 2026-12-14 「요양병원 간병급여 정부안 공개…본인부담 20~30%, 내년 상반기 시범사업」</a></td><td>2026-12-20</td></tr>
+          <tr><td>의료급여·차상위 추가 경감(비율 미정) · 본인부담률 “공청회 이후 공론화로 최종 결정” · 시범 개시 6개월 뒤 장기입원 규칙 시행 검토 · 최고도 등 예외 기준 마련</td><td><a href="https://moneypoint.co.kr/nursing-hospital-caregiver-fee-insurance-pilot/" target="_blank" rel="noopener">머니포인트 2026-12-10 (자료집 정리)</a> · 복지부 공청회 자료집</td><td>2026-12-20</td></tr>
+          <tr><td>기존 한 달 간병비: 공동간병 60~90만원 · 1대1 간병 370만원</td><td>연합뉴스 2026-12-09 (복지부 제시 수치) · 머니투데이 2026-12-09</td><td>2026-12-20</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 면책 ──────────────────────────────── -->
+  <section class="sec" id="notice">
+    <div class="disclaimer">
+      <b>알려 둡니다 — 확정 전 정부안, 모의 계산 참고용입니다.</b>
+      <ul>
+        <li>이 도구는 보건복지부·국민건강보험공단의 공식 서비스가 아니에요. <b>의료·요양 판단이 아닌 금액 참고용</b>이고, 입원·치료 결정은 의료진과 상의하세요.</li>
+        <li>숫자는 <b>확정 전 정부안(2026-12-09 공청회)</b>이에요. <b>건강보험정책심의위원회 심의 후 확정</b>되고 <b>이르면 2027 2분기</b> 시범사업이 목표이며, <b>참여 병원 공모 전</b>이에요. 확정안·고시로 바뀔 수 있어요.</li>
+        <li>미정 항목은 추정하지 않았어요: <b>의료급여·차상위 경감 비율</b>, <b>최고도·고도 일부 예외 기준</b>, <b>장기입원 규칙의 시행 시점(시범 개시 6개월 뒤 검토)</b>, <b>병원형 ‘중도 이상~선택입원군 30~100% 차등’</b>의 대상·조건.</li>
+        <li>이 계산기는 <b>간병수가(간병료+간병관리료)</b>만 다뤄요. <b>진료비·식대·상급병실료</b>, 그 밖의 비급여는 별도예요.</li>
+        <li>간병료 감산(−2.5%씩)은 <b>간병료에만</b> 적용하고 간병관리료(2,193원)는 그대로 두었다고 가정했어요(자료집 문구 기준). 장기입원 규칙이 적용된다고 가정한 값이고, 최고도·고도 예외나 시행 시점에 따라 달라져요.</li>
+        <li>의료급여를 고르면 <b>부담률 상향을 빼고(정부안)</b>, 추가 경감 <b>전</b>의 금액을 보여 줘요. 차상위는 일반 기준으로 계산했어요.</li>
+        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구가 없어요. <b>체크리스트만</b> 이 브라우저의 로컬 저장소(localStorage)에 저장돼요. ‘이 조건 링크 복사’ 링크에는 입력값이 함께 담겨요.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><b>간병등대 · CARE LIGHTHOUSE</b><span>딸깍공방(Pickteller Labs) 무료 도구</span></div>
+    <div class="foot-links">
+      <a href="https://pickteller.com/" target="_blank" rel="noopener">딸깍공방 전체 도구</a>
+      <a href="https://www.mohw.go.kr/" target="_blank" rel="noopener">보건복지부</a>
+      <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>
+      <a href="https://stay.pickteller.com/" target="_blank" rel="noopener">요양갈림길 — 재가 vs 요양원</a>
+      <a href="https://care.pickteller.com/" target="_blank" rel="noopener">효도영수증 — 복지용구 본인부담</a>
+    </div>
+    <!--PF_FAMILY-->
+    <p class="foot-fine">© 2026 간병등대(Pickteller Labs). 정부·공공기관의 공식 서비스가 아닌 <b>모의 계산 참고 도구</b>입니다. 확정 전 정부안(2026-12-09 공청회) · 건정심 심의 후 확정 · 이르면 2027 2분기 · 참여 병원 공모 전 · 출처 확인일 2026-12-20 · 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+__PF_MOTION__
+<script>
+__APP_JS__
+</script>
+</body>
+</html>

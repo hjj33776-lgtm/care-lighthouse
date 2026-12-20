@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="간병등대">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#22406F"/>
+      <stop offset=".55" stop-color="#162C52"/>
+      <stop offset="1" stop-color="#081327"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF4E0"/>
+      <stop offset=".6" stop-color="#E2CFAF"/>
+      <stop offset="1" stop-color="#A8936F"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="1" y1=".5" x2="0" y2=".5">
+      <stop offset="0" stop-color="#FFE3A8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#tile)"/>
+  <rect width="64" height="64" rx="17" fill="url(#sheen)"/>
+  <rect x=".9" y=".9" width="62.2" height="62.2" rx="16.3" fill="none" stroke="#F7C86A" stroke-opacity=".55" stroke-width="1.1"/>
+  <!-- 빛살 -->
+  <polygon points="30,22 4,12 4,32 30,27" fill="url(#beam)"/>
+  <polygon points="34,22 60,12 60,32 34,27" fill="url(#beam)" opacity=".7"/>
+  <!-- 불빛 후광 -->
+  <circle cx="32" cy="22" r="11" fill="#F5B942" opacity=".5" filter="url(#glow)"/>
+  <!-- 등대 몸통 -->
+  <path d="M24.5 54 L27.5 28 h9 L39.5 54 z" fill="url(#tower)"/>
+  <path d="M26.6 36.5h10.8M25.8 44.5h12.4" stroke="#7A664C" stroke-width="1.7" opacity=".5"/>
+  <rect x="26.5" y="26" width="11" height="2.6" rx="1" fill="#C9B698"/>
+  <!-- 램프(하트) -->
+  <rect x="27.6" y="17" width="8.8" height="9" rx="2" fill="#FFE3A8"/>
+  <path d="M32 23.6c-1.1-1.4-2.9-.95-2.9.85 0 1.45 2.9 3 2.9 3s2.9-1.55 2.9-3c0-1.8-1.8-2.25-2.9-.85z" fill="#DD8C1E"/>
+  <!-- 지붕 -->
+  <path d="M27 17 L32 11.6 L37 17 z" fill="#A8936F"/>
+  <path d="M32 11.6V8.6" stroke="#C9B698" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 바닥 -->
+  <path d="M21 55.4h22" stroke="#F7C86A" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
