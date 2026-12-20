@@ -17,7 +17,7 @@ from brand_marks import mark  # noqa: E402
 DOMAIN = "https://lighthouse.pickteller.com/"
 HERE = "lighthouse"
 
-# 딸깍공방 16종 (기존 15종 + 간병등대). 순서·표기는 brand_sync.TOOLS 와 같다.
+# 딸깍공방 18칩(17개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
 TOOLS = [
     ("tax", "환급시계", "tax", "TAXCLOCK"),
     ("forms", "서식자판기", "forms", "FORMS"),
@@ -35,6 +35,8 @@ TOOLS = [
     ("imo", "이모딱지", "imo", "IMO DDAKJI"),
     ("exit", "퇴사나침반", "exit", "EXIT COMPASS"),
     ("lighthouse", "간병등대", "lighthouse", "CARE LIGHTHOUSE"),
+    ("jeonse", "전세문턱", "jeonse", "JEONSE THRESHOLD"),
+    ("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB"),
 ]
 
 MATE_LINE = ("병원형·병동형, 간병인 배치, 본인부담률 20/30%, 입원일수만 고르면 <b>30일 본인부담</b>과 "
@@ -63,6 +65,8 @@ def family_bar(indent: str = "    ") -> str:
         here = key == HERE
         if here:
             rows.append(f'{indent}  <a class="pf-tool is-here" aria-current="page" href="./" title="{name} — 간병등대">')
+        elif key == "hub":
+            rows.append(f'{indent}  <a class="pf-tool" target="_blank" rel="noopener" href="https://pickteller.com/" title="딸깍공방 — pickteller.com">')
         else:
             rows.append(f'{indent}  <a class="pf-tool" target="_blank" rel="noopener" href="https://{sub}.pickteller.com/" title="{name} — {sub}.pickteller.com">')
         rows.append(f'{indent}    <span class="pf-mark" aria-hidden="true">{mark(key, 30, suffix="nav")}</span>')
