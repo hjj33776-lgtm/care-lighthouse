@@ -137,12 +137,12 @@
     if (priv.sharedLow < ymax) {
       refs += '<line x1="' + padL + '" y1="' + Y(priv.sharedLow).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(priv.sharedLow).toFixed(1) +
         '" stroke="#C9A96A" stroke-width="1.1" stroke-dasharray="4 4"/>' +
-        '<text x="' + (padL + 4) + '" y="' + (Y(priv.sharedLow) - 4).toFixed(1) + '" font-size="' + (fs - 0.6) + '" fill="#9A7B3E">공동간병 하한 60만</text>';
+        (small ? '' : '<text x="' + (padL + 4) + '" y="' + (Y(priv.sharedLow) - 4).toFixed(1) + '" font-size="' + (fs - 0.6) + '" fill="#9A7B3E">공동간병 하한 60만</text>');
     }
     if (priv.sharedHigh < ymax) {
       refs += '<line x1="' + padL + '" y1="' + Y(priv.sharedHigh).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(priv.sharedHigh).toFixed(1) +
         '" stroke="#C9A96A" stroke-width="1.1" stroke-dasharray="4 4"/>' +
-        '<text x="' + (padL + 4) + '" y="' + (Y(priv.sharedHigh) - 4).toFixed(1) + '" font-size="' + (fs - 0.6) + '" fill="#9A7B3E">공동간병 상한 90만</text>';
+        (small ? '' : '<text x="' + (padL + 4) + '" y="' + (Y(priv.sharedHigh) - 4).toFixed(1) + '" font-size="' + (fs - 0.6) + '" fill="#9A7B3E">공동간병 상한 90만</text>');
     }
 
     /* 120일 · 240일 경계선 */

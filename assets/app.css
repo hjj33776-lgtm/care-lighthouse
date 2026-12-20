@@ -278,6 +278,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .legend .lg-b i{background:#17957A}
 .legend .lg-c i{background:transparent;border-top:2px dashed #B7A277;height:0;border-radius:0}
 .legend .lg-d i{background:transparent;border-top:2px dashed #C4623F;height:0;border-radius:0}
+.legend .lg-e i{background:transparent;border-top:2px dashed #C9A96A;height:0;border-radius:0}
 .chart-foot{margin:8px 0 0;font-size:11.6px;color:var(--muted);line-height:1.5}
 .chart-foot a{color:var(--amber-deep);font-weight:680;text-decoration:none;border-bottom:1px solid rgba(221,140,30,.35)}
 .monthly{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
