@@ -558,3 +558,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .print-warn{display:block!important;border:1px solid #DD8C1E;border-radius:8px;padding:6px 8px;font-size:9.8px;color:#6B4A08;background:#FFF8EC;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:8px}
   .beamsvg,.hero-art{display:none}
 }
+
+
+/* ── 패밀리 바 20칩(19개 도구 + 허브) ── */
+@media (max-width:767px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){.pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
