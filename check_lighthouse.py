@@ -127,9 +127,9 @@ def static_checks(html: str, rep: Report):
                "stay.pickteller.com", "care.pickteller.com", "tax.pickteller.com", "forms.pickteller.com",
                "quote.pickteller.com", "payout.pickteller.com", "seller.pickteller.com", "homeshop.pickteller.com",
                "pension.pickteller.com", "chairstack.pickteller.com", "benefit.pickteller.com", "saju.pickteller.com",
-               "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "jeonse.pickteller.com", "customs.pickteller.com", "rental.pickteller.com", "www.w3.org"}
+               "vitals.pickteller.com", "imo.pickteller.com", "exit.pickteller.com", "jeonse.pickteller.com", "customs.pickteller.com", "rental.pickteller.com", "alba.pickteller.com", "www.w3.org"}
     rep.check(hosts <= allowed, "정적: 링크 호스트가 허용 목록 안", str(sorted(hosts - allowed)))
-    rep.check(html.count("pf-tool") >= 20, "정적: 패밀리 바 20칩(19개 도구 + 허브)")
+    rep.check(html.count("pf-tool") >= 21, "정적: 패밀리 바 21칩(20개 도구 + 허브)")
     rep.check('is-here" aria-current="page" href="./" title="간병등대' in html, "정적: 패밀리 바 현재 칩 = 간병등대")
     rep.check("https://stay.pickteller.com/" in html and "https://care.pickteller.com/" in html, "정적: P13 효도영수증·P14 요양갈림길 링크")
     rep.check("https://customs.pickteller.com/" in html, "정적: 패밀리 바에 직구통관체크 링크")
